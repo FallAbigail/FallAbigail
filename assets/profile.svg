@@ -67,29 +67,29 @@
   <text x="30" y="297" class="panel-kicker">TOOLKIT</text>
   <line x1="105" y1="294" x2="972" y2="294" stroke="#292741" />
   <g>
-        <rect x="181.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#777bb4" stroke-opacity=".38" />
-        <circle cx="197.5" cy="329" r="3.5" fill="#777bb4" />
-        <text x="208.5" y="333" class="pill-label">PHP</text>
+        <rect x="181.5" y="314" width="112" height="30" rx="15" fill="#10101d" stroke="#3178c6" stroke-opacity=".38" />
+        <circle cx="197.5" cy="329" r="3.5" fill="#3178c6" />
+        <text x="208.5" y="333" class="pill-label">TypeScript</text>
       </g><g>
-        <rect x="282.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#563d7c" stroke-opacity=".38" />
-        <circle cx="298.5" cy="329" r="3.5" fill="#563d7c" />
-        <text x="309.5" y="333" class="pill-label">CSS</text>
+        <rect x="302.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#777bb4" stroke-opacity=".38" />
+        <circle cx="318.5" cy="329" r="3.5" fill="#777bb4" />
+        <text x="329.5" y="333" class="pill-label">PHP</text>
       </g><g>
-        <rect x="383.5" y="314" width="112" height="30" rx="15" fill="#10101d" stroke="#3178c6" stroke-opacity=".38" />
-        <circle cx="399.5" cy="329" r="3.5" fill="#3178c6" />
-        <text x="410.5" y="333" class="pill-label">TypeScript</text>
+        <rect x="403.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#563d7c" stroke-opacity=".38" />
+        <circle cx="419.5" cy="329" r="3.5" fill="#563d7c" />
+        <text x="430.5" y="333" class="pill-label">CSS</text>
       </g><g>
-        <rect x="504.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#94a3b8" stroke-opacity=".38" />
-        <circle cx="520.5" cy="329" r="3.5" fill="#94a3b8" />
+        <rect x="504.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#f7523f" stroke-opacity=".38" />
+        <circle cx="520.5" cy="329" r="3.5" fill="#f7523f" />
         <text x="531.5" y="333" class="pill-label">Blade</text>
       </g><g>
         <rect x="605.5" y="314" width="112" height="30" rx="15" fill="#10101d" stroke="#f1e05a" stroke-opacity=".38" />
         <circle cx="621.5" cy="329" r="3.5" fill="#f1e05a" />
         <text x="632.5" y="333" class="pill-label">JavaScript</text>
       </g><g>
-        <rect x="726.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#336791" stroke-opacity=".38" />
-        <circle cx="742.5" cy="329" r="3.5" fill="#336791" />
-        <text x="753.5" y="333" class="pill-label">PLpgSQL</text>
+        <rect x="726.5" y="314" width="92" height="30" rx="15" fill="#10101d" stroke="#a97bff" stroke-opacity=".38" />
+        <circle cx="742.5" cy="329" r="3.5" fill="#a97bff" />
+        <text x="753.5" y="333" class="pill-label">Kotlin</text>
       </g>
 
   <rect class="panel" x="28" y="376" width="944" height="116" rx="16" />
@@ -108,31 +108,31 @@
   <text x="50" y="533" class="panel-title">LANGUAGE DISTRIBUTION</text>
   <text x="950" y="533" text-anchor="end" class="panel-kicker">LANGUAGES FROM 5 PROJECT REPOS</text>
   <rect x="60" y="560" width="880" height="12" rx="6" fill="#191927" />
-  <g clip-path="url(#language-bar-clip)"><rect x="60.00" y="560" width="414.59" height="12" fill="#777bb4" /><rect x="474.59" y="560" width="142.61" height="12" fill="#563d7c" /><rect x="617.20" y="560" width="128.96" height="12" fill="#3178c6" /><rect x="746.16" y="560" width="115.04" height="12" fill="#94a3b8" /><rect x="861.20" y="560" width="59.73" height="12" fill="#f1e05a" /><rect x="920.94" y="560" width="19.06" height="12" fill="#336791" /></g>
+  <g clip-path="url(#language-bar-clip)"><rect x="60.00" y="560" width="293.01" height="12" fill="#3178c6" /><rect x="353.01" y="560" width="277.06" height="12" fill="#777bb4" /><rect x="630.08" y="560" width="122.10" height="12" fill="#563d7c" /><rect x="752.18" y="560" width="76.88" height="12" fill="#f7523f" /><rect x="829.06" y="560" width="67.11" height="12" fill="#f1e05a" /><rect x="896.17" y="560" width="43.83" height="12" fill="#a97bff" /></g>
   <g>
-      <circle cx="65" cy="600" r="4" fill="#777bb4" />
-      <text x="77" y="604" class="body-label">PHP</text>
-      <text x="341.3333333333333" y="604" class="body-value" text-anchor="end">47.1%</text>
+      <circle cx="65" cy="600" r="4" fill="#3178c6" />
+      <text x="77" y="604" class="body-label">TypeScript</text>
+      <text x="341.3333333333333" y="604" class="body-value" text-anchor="end">32.4%</text>
     </g><g>
-      <circle cx="358.3333333333333" cy="600" r="4" fill="#563d7c" />
-      <text x="370.3333333333333" y="604" class="body-label">CSS</text>
-      <text x="634.6666666666666" y="604" class="body-value" text-anchor="end">16.2%</text>
+      <circle cx="358.3333333333333" cy="600" r="4" fill="#777bb4" />
+      <text x="370.3333333333333" y="604" class="body-label">PHP</text>
+      <text x="634.6666666666666" y="604" class="body-value" text-anchor="end">30.7%</text>
     </g><g>
-      <circle cx="651.6666666666666" cy="600" r="4" fill="#3178c6" />
-      <text x="663.6666666666666" y="604" class="body-label">TypeScript</text>
-      <text x="928" y="604" class="body-value" text-anchor="end">14.7%</text>
+      <circle cx="651.6666666666666" cy="600" r="4" fill="#563d7c" />
+      <text x="663.6666666666666" y="604" class="body-label">CSS</text>
+      <text x="928" y="604" class="body-value" text-anchor="end">13.5%</text>
     </g><g>
-      <circle cx="65" cy="628" r="4" fill="#94a3b8" />
+      <circle cx="65" cy="628" r="4" fill="#f7523f" />
       <text x="77" y="632" class="body-label">Blade</text>
-      <text x="341.3333333333333" y="632" class="body-value" text-anchor="end">13.1%</text>
+      <text x="341.3333333333333" y="632" class="body-value" text-anchor="end">8.51%</text>
     </g><g>
       <circle cx="358.3333333333333" cy="628" r="4" fill="#f1e05a" />
       <text x="370.3333333333333" y="632" class="body-label">JavaScript</text>
-      <text x="634.6666666666666" y="632" class="body-value" text-anchor="end">6.79%</text>
+      <text x="634.6666666666666" y="632" class="body-value" text-anchor="end">7.43%</text>
     </g><g>
-      <circle cx="651.6666666666666" cy="628" r="4" fill="#336791" />
-      <text x="663.6666666666666" y="632" class="body-label">PLpgSQL</text>
-      <text x="928" y="632" class="body-value" text-anchor="end">2.17%</text>
+      <circle cx="651.6666666666666" cy="628" r="4" fill="#a97bff" />
+      <text x="663.6666666666666" y="632" class="body-label">Kotlin</text>
+      <text x="928" y="632" class="body-value" text-anchor="end">4.85%</text>
     </g>
 
   <rect class="panel" x="28" y="694" width="944" height="190" rx="16" />

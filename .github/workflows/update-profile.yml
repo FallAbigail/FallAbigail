@@ -42,7 +42,7 @@ jobs:
 
       - name: Regenerate public repository data
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
         run: node scripts/update-profile.mjs
 
       - name: Commit updated profile data

@@ -1,4 +1,4 @@
-import { mkdir, readdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
 const owner = "FallAbigail";
@@ -13,6 +13,7 @@ const apiHeaders = {
 
 const languageColors = {
   TypeScript: "#3178c6",
+  Kotlin: "#a97bff",
   JavaScript: "#f1e05a",
   PHP: "#777bb4",
   CSS: "#563d7c",
@@ -22,6 +23,10 @@ const languageColors = {
   Java: "#b07219",
   Go: "#00add8",
   Rust: "#dea584",
+  Blade: "#f7523f",
+  PowerShell: "#012456",
+  Shell: "#89e051",
+  SCSS: "#c6538c",
   Lua: "#000080",
 };
 
@@ -635,26 +640,66 @@ async function main() {
       }
     }
   `;
-  const [profile, allRepositories] = await Promise.all([
+  const [profile, publicRepoList] = await Promise.all([
     github(`/users/${owner}`),
     githubAllPages(`/users/${owner}/repos?per_page=100&sort=updated`),
   ]);
+  let ownedRepositories = publicRepoList;
+  let hasPrivateAccess = false;
+  if (token) {
+    try {
+      const authedRepos = await githubAllPages(`/user/repos?per_page=100&affiliation=owner&sort=updated`);
+      const ownedByUser = authedRepos.filter((r) => r.owner?.login?.toLowerCase() === owner.toLowerCase());
+      if (ownedByUser.some((r) => r.private)) {
+        ownedRepositories = ownedByUser;
+        hasPrivateAccess = true;
+      }
+    } catch {
+      // Fallback to public-only repos when running with default Actions GITHUB_TOKEN
+    }
+  }
   const activity = await githubGraphql(activityQuery, {
     login: owner,
     from: from.toISOString(),
     to: to.toISOString(),
   });
-  const publicRepositories = allRepositories.filter((repository) => !repository.private);
+  const publicRepositories = publicRepoList.filter((repository) => !repository.private);
   const repositories = publicRepositories.filter((repository) => repository.name !== profileRepository);
   if (publicRepositories.length !== profile.public_repos) {
     throw new Error(`GitHub returned ${publicRepositories.length} public repositories, but the profile API reports ${profile.public_repos}`);
   }
   const languagesByName = new Map();
+  const privateLanguagesSnapshotPath = new URL("./assets/private-languages.json", root);
 
   for (const repository of repositories) {
     const languages = await github(`/repos/${owner}/${repository.name}/languages`);
     for (const [name, bytes] of Object.entries(languages)) {
       languagesByName.set(name, (languagesByName.get(name) ?? 0) + bytes);
+    }
+  }
+
+  if (hasPrivateAccess) {
+    const privateRepos = ownedRepositories.filter((r) => r.private && r.name !== profileRepository);
+    const privateLangTotals = {};
+    for (const repository of privateRepos) {
+      const languages = await github(`/repos/${owner}/${repository.name}/languages`);
+      for (const [name, bytes] of Object.entries(languages)) {
+        privateLangTotals[name] = (privateLangTotals[name] ?? 0) + bytes;
+        languagesByName.set(name, (languagesByName.get(name) ?? 0) + bytes);
+      }
+    }
+    await mkdir(new URL("./assets/", root), { recursive: true });
+    await writeFile(privateLanguagesSnapshotPath, JSON.stringify(privateLangTotals, null, 2) + "\n", "utf8");
+  } else {
+    try {
+      const snapshot = JSON.parse(await readFile(privateLanguagesSnapshotPath, "utf8"));
+      for (const [name, bytes] of Object.entries(snapshot)) {
+        if (typeof bytes === "number" && bytes > 0) {
+          languagesByName.set(name, (languagesByName.get(name) ?? 0) + bytes);
+        }
+      }
+    } catch {
+      // No private language snapshot yet
     }
   }
 
