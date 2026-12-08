@@ -25,12 +25,12 @@
       <rect x="26" y="94" width="31" height="31" rx="9" fill="#111522" stroke="#292c42" />
       <text x="41.5" y="114" text-anchor="middle" class="glyph" fill="#ffd36d" font-size="12">✦</text>
       <text x="69" y="106" class="label">Contributions · 12 mo</text>
-      <text x="69" y="123" class="value">302</text>
+      <text x="69" y="123" class="value">303</text>
     </g><g>
       <rect x="26" y="139" width="31" height="31" rx="9" fill="#111522" stroke="#292c42" />
       <text x="41.5" y="159" text-anchor="middle" class="glyph" fill="#75e7ff" font-size="12">⌘</text>
       <text x="69" y="151" class="label">Commits · 12 mo</text>
-      <text x="69" y="168" class="value">0</text>
+      <text x="69" y="168" class="value">1</text>
     </g><g>
       <rect x="26" y="184" width="31" height="31" rx="9" fill="#111522" stroke="#292c42" />
       <text x="41.5" y="204" text-anchor="middle" class="glyph" fill="#75e7ff" font-size="12">R</text>

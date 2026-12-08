@@ -302,7 +302,8 @@ function profileSvg(profile, projectRepositories, publicRepositories, languages,
   const padding = 28;
   const gap = 14;
   const panelWidth = width - padding * 2;
-  const topLanguages = languages.slice(0, 6);
+  const topLanguages = languages.slice(0, 9);
+  const toolkitLanguages = languages.slice(0, 7);
   const stats = [
     { value: profile.public_repos, label: "PUBLIC REPOS", color: "#75e7ff" },
     { value: publicRepositories.reduce((total, repo) => total + repo.stargazers_count, 0), label: "STARS RECEIVED", color: "#ffd36d" },
@@ -327,7 +328,8 @@ function profileSvg(profile, projectRepositories, publicRepositories, languages,
   y += statsHeight + gap;
 
   const languagesY = y;
-  const languagesHeight = 174;
+  const languageRows = Math.max(2, Math.ceil(topLanguages.length / 3));
+  const languagesHeight = 118 + languageRows * 28;
   y += languagesHeight + gap;
 
   const activityY = y;
@@ -339,7 +341,7 @@ function profileSvg(profile, projectRepositories, publicRepositories, languages,
   const height = footerY + 28;
 
   const toolkitPills = (() => {
-    const items = topLanguages.length ? topLanguages : [{ name: "Open source", percent: 0 }];
+    const items = toolkitLanguages.length ? toolkitLanguages : [{ name: "Open source", percent: 0 }];
     const pillWidths = items.map(({ name }) => Math.max(92, name.length * 8 + 32));
     const totalWidth = pillWidths.reduce((sum, pillWidth) => sum + pillWidth, 0) + (items.length - 1) * 9;
     let x = (width - totalWidth) / 2;
@@ -671,7 +673,8 @@ async function main() {
   const languagesByName = new Map();
   const privateLanguagesSnapshotPath = new URL("./assets/private-languages.json", root);
 
-  for (const repository of repositories) {
+  const ownPublicRepositories = repositories.filter((repository) => !repository.fork);
+  for (const repository of ownPublicRepositories) {
     const languages = await github(`/repos/${owner}/${repository.name}/languages`);
     for (const [name, bytes] of Object.entries(languages)) {
       languagesByName.set(name, (languagesByName.get(name) ?? 0) + bytes);
@@ -679,7 +682,7 @@ async function main() {
   }
 
   if (hasPrivateAccess) {
-    const privateRepos = ownedRepositories.filter((r) => r.private && r.name !== profileRepository);
+    const privateRepos = ownedRepositories.filter((r) => r.private && !r.fork && r.name !== profileRepository);
     const privateLangTotals = {};
     for (const repository of privateRepos) {
       const languages = await github(`/repos/${owner}/${repository.name}/languages`);
